@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: clipbot
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: MAX_HEIGHT
+        value: "480"
+      - key: MAX_DURATION
+        value: "600"
