@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ক্লিপ বানাও</title>
+<style>
+  :root{--bg:#0d0d10;--card:#17171c;--line:#2a2a33;--fg:#f2f2f5;--mut:#8b8b99;--acc:#e0556b;--ok:#3fb950}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px}
+  .w{max-width:760px;margin:0 auto}
+  h1{font-size:18px;font-weight:500;margin:0 0 4px}
+  .sub{font-size:12px;color:var(--mut);margin-bottom:16px}
+  .row{display:flex;gap:8px}
+  input[type=url],input[type=text]{flex:1;min-width:0;padding:11px 13px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;outline:none}
+  input:focus{border-color:var(--acc)}
+  button{padding:11px 15px;border-radius:9px;border:none;background:var(--acc);color:#fff;font:inherit;font-weight:500;cursor:pointer}
+  button:disabled{opacity:.45;cursor:default}
+  button.g{background:#232330;color:var(--fg)}
+  .pw{margin-top:14px;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:11px;overflow:hidden;display:grid;place-items:center}
+  .pw iframe{width:100%;height:100%;border:0;display:none}
+  .pw.on iframe{display:block}
+  .pw.on .ph{display:none}
+  .ph{color:var(--mut);font-size:12px;padding:20px;text-align:center}
+  .title{font-size:12px;color:var(--mut);margin-top:10px;min-height:16px}
+  .bar{height:5px;background:#232330;border-radius:99px;overflow:hidden;margin-top:10px}
+  .fill{height:100%;width:0;background:var(--acc);transition:width .25s}
+  .times{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:5px;font-variant-numeric:tabular-nums}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  label{display:block;font-size:11px;color:var(--mut);margin-bottom:5px}
+  .in{display:flex;gap:7px;align-items:center}
+  .in input[type=text]{width:70px;text-align:center;flex:0 0 auto;font-variant-numeric:tabular-nums}
+  input[type=range]{flex:1;min-width:0;accent-color:var(--acc)}
+  .presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;align-items:center}
+  .presets span{font-size:11px;color:var(--mut)}
+  .presets button{font-size:11px;padding:6px 10px;border-radius:99px;background:transparent;border:1px solid var(--line);color:var(--mut);font-weight:400}
+  .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);align-items:center}
+  .msg{font-size:12px;margin-top:10px;min-height:18px;color:var(--mut)}
+  .msg.err{color:var(--acc)}
+  .msg.ok{color:var(--ok)}
+  .dl{display:none;margin-top:14px;padding:14px;border:1px solid var(--ok);border-radius:11px;background:#12210f}
+  .dl.show{display:block}
+  .dl a{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:8px;background:var(--ok);color:#04170a;text-decoration:none;font-weight:500}
+  .note{font-size:11px;color:var(--mut);margin-top:18px;line-height:1.7;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>ক্লিপ বানাও</h1>
+  <div class="sub">ভিডিও লিংক দাও, শুরু-শেষ ঠিক করো, ফাইল নামাও।</div>
+
+  <div class="row">
+    <input id="u" type="url" placeholder="https://www.pornhub.com/view_video.php?viewkey=..." spellcheck="false">
+    <button id="ld">তথ্য আনো</button>
+  </div>
+
+  <div class="pw" id="pw">
+    <iframe id="fr" allowfullscreen allow="autoplay; fullscreen; encrypted-media"></iframe>
+    <div class="ph">লিংক দিয়ে <b>তথ্য আনো</b> চাপো</div>
+  </div>
+
+  <div class="title" id="ttl"></div>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+  <div class="times"><span id="now">০:০০</span><span id="tot">০:০০</span></div>
+
+  <div class="grid">
+    <div><label for="s">শুরু</label><div class="in"><input id="s" type="text" value="0:00"><input id="sr" type="range" min="0" max="7200" value="0"></div></div>
+    <div><label for="e">শেষ</label><div class="in"><input id="e" type="text" value="0:30"><input id="er" type="range" min="0" max="7200" value="30"></div></div>
+  </div>
+
+  <div class="presets">
+    <span>দৈর্ঘ্য:</span>
+    <button data-d="15">১৫ সে.</button><button data-d="30">৩০ সে.</button>
+    <button data-d="60">১ মি.</button><button data-d="120">২ মি.</button>
+  </div>
+
+  <div class="acts">
+    <button id="mk">ক্লিপ বানাও</button>
+    <button class="g" id="pv">প্রিভিউ</button>
+    <button class="g" id="sp">থামাও</button>
+  </div>
+
+  <div class="msg" id="msg"></div>
+
+  <div class="dl" id="dl"><div>ক্লিপ প্রস্তুত।</div><a id="dlink" href="#">ডাউনলোড করো</a></div>
+
+  <div class="note">ফ্রি সার্ভার ১৫ মিনিট নিষ্ক্রিয় থাকলে ঘুমিয়ে পড়ে — প্রথম রিকোয়েস্টে ৩০-৬০ সেকেন্ড লাগতে পারে। ক্লিপ ১ ঘণ্টা পর নিজে থেকেই মুছে যায়।</div>
+</div>
+
+<script>
+const u=document.getElementById('u'),ld=document.getElementById('ld'),fr=document.getElementById('fr'),pw=document.getElementById('pw'),
+ ttl=document.getElementById('ttl'),msg=document.getElementById('msg'),fill=document.getElementById('fill'),now=document.getElementById('now'),
+ tot=document.getElementById('tot'),s=document.getElementById('s'),e=document.getElementById('e'),sr=document.getElementById('sr'),er=document.getElementById('er'),
+ mk=document.getElementById('mk'),pv=document.getElementById('pv'),sp=document.getElementById('sp'),dl=document.getElementById('dl'),dlink=document.getElementById('dlink');
+let key='',timer=null,started=0,len=0,busy=false;
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const fmt=v=>{v=Math.max(0,Math.round(v));return bn(Math.floor(v/60))+':'+bn(String(v%60).padStart(2,'0'))};
+const parse=v=>{v=String(v).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));if(!v)return 0;if(v.includes(':')){const p=v.split(':');return (parseInt(p[0])||0)*60+(parseInt(p[1])||0)}return parseInt(v)||0};
+const say=(t,c)=>{msg.textContent=t;msg.className='msg '+(c||'')};
+const keyOf=r=>{const m=r.match(/viewkey=([A-Za-z0-9]+)/)||r.match(/embed\/([A-Za-z0-9]+)/);return m?m[1]:(/^[A-Za-z0-9]{6,20}$/.test(r.trim())?r.trim():null)};
+
+ld.addEventListener('click',async()=>{
+  const k=keyOf(u.value); if(!k){say('লিংক ঠিক নয়।','err');return}
+  key=k; pw.classList.add('on'); fr.src='https://www.pornhub.com/embed/'+k;
+  say('তথ্য আনছি…');
+  try{
+    const r=await fetch('/api/meta?url='+encodeURIComponent(u.value));
+    if(!r.ok) throw new Error((await r.json()).detail||'ব্যর্থ');
+    const j=await r.json();
+    ttl.textContent=j.title+(j.duration?' · '+fmt(j.duration):'');
+    if(j.duration){sr.max=j.duration;er.max=j.duration;tot.textContent=fmt(j.duration)}
+    say('প্রস্তুত','ok');
+  }catch(err){say('তথ্য পাওয়া যায়নি: '+err.message,'err')}
+});
+
+s.addEventListener('change',()=>{s.value=fmt(parse(s.value));sr.value=parse(s.value)});
+e.addEventListener('change',()=>{e.value=fmt(parse(e.value));er.value=parse(e.value)});
+sr.addEventListener('input',()=>{s.value=fmt(sr.value)});
+er.addEventListener('input',()=>{e.value=fmt(er.value)});
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{e.value=fmt(parse(s.value)+ +b.dataset.d);er.value=parse(e.value)}));
+
+pv.addEventListener('click',()=>{
+  if(!key){say('আগে লিংক দাও','err');return}
+  const st=parse(s.value),en=parse(e.value);len=Math.max(1,en-st);
+  fr.src='https://www.pornhub.com/embed/'+key+'?autoplay=1&start='+st;
+  started=Date.now(); clearInterval(timer);
+  timer=setInterval(()=>{const el=(Date.now()-started)/1000;fill.style.width=Math.min(100,el/len*100)+'%';now.textContent=fmt(el);if(el>=len){clearInterval(timer);now.textContent=fmt(len)}},200);
+});
+sp.addEventListener('click',()=>{clearInterval(timer);say('থামানো হলো')});
+
+mk.addEventListener('click',async()=>{
+  if(busy) return;
+  if(!key){say('আগে লিংক দাও','err');return}
+  const st=parse(s.value),en=parse(e.value);
+  if(en<=st){say('শেষ সময় শুরুর পরে হতে হবে','err');return}
+  busy=true; mk.disabled=true; dl.classList.remove('show'); fill.style.width='0'; say('ক্লিপ বানানো হচ্ছে…');
+  try{
+    const r=await fetch('/api/clip',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u.value,start:st,end:en})});
+    if(!r.ok) throw new Error((await r.json()).detail||'ব্যর্থ');
+    const {job_id}=await r.json();
+    const tick=async()=>{
+      const j=await (await fetch('/api/job/'+job_id)).json();
+      fill.style.width=j.progress+'%';
+      if(j.status==='done'){
+        busy=false;mk.disabled=false;say('ক্লিপ প্রস্তুত','ok');
+        dlink.href=j.download; dlink.download='clip.mp4'; dl.classList.add('show');
+      } else if(j.status==='error'){
+        busy=false;mk.disabled=false;say(j.error,'err');fill.style.width='0';
+      } else { say('কাজ চলছে… '+j.progress+'%'); setTimeout(tick,1500) }
+    };
+    setTimeout(tick,1200);
+  }catch(err){busy=false;mk.disabled=false;say(err.message,'err')}
+});
+</script>
+</body>
+</html>
